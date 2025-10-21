@@ -1,0 +1,176 @@
+.leaderboard {
+  background: #1a1a2e;
+  border-radius: 8px;
+  padding: 1.5rem;
+  border: 1px solid #0f3460;
+  margin-top: 2rem;
+}
+
+.leaderboard h2 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.leaderboard-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.table-header,
+.table-row {
+  display: grid;
+  grid-template-columns: 60px 150px 120px 150px 80px 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+}
+
+.table-header {
+  color: #888;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #0f3460;
+  padding-bottom: 0.75rem;
+}
+
+.table-row {
+  background: rgba(15, 52, 96, 0.2);
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.table-row:hover {
+  background: rgba(15, 52, 96, 0.4);
+  border-color: #0f3460;
+  transform: translateX(4px);
+}
+
+.rank-badge {
+  font-size: 1.5rem;
+}
+
+.model-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.model-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.model-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.balance-amount {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.pnl {
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pnl.positive {
+  color: #10b981;
+}
+
+.pnl.negative {
+  color: #ef4444;
+}
+
+.pnl-percent {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.trades-count {
+  color: #aaa;
+  font-weight: 600;
+}
+
+.winrate-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.winrate-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.winrate-bar {
+  width: 100%;
+  height: 6px;
+  background: #0f3460;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.winrate-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 8px currentColor;
+}
+
+@media (max-width: 1024px) {
+  .table-header,
+  .table-row {
+    grid-template-columns: 50px 120px 100px 120px 70px 1fr;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .table-header,
+  .table-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .table-header {
+    display: none;
+  }
+
+  .table-row {
+    padding: 1rem;
+  }
+
+  .col-rank,
+  .col-model,
+  .col-balance,
+  .col-pnl,
+  .col-trades,
+  .col-winrate {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .col-rank::before { content: 'Rank: '; color: #888; }
+  .col-balance::before { content: 'Balance: '; color: #888; }
+  .col-pnl::before { content: 'P&L: '; color: #888; }
+  .col-trades::before { content: 'Trades: '; color: #888; }
+  .col-winrate::before { content: 'Win Rate: '; color: #888; }
+}
