@@ -38,6 +38,8 @@ const PerformanceChart = () => {
     ChatGPT: true,
     Gemini: true
   })
+  const [timeRange, setTimeRange] = useState('ALL') // 'ALL' or '72H'
+  const [displayMode, setDisplayMode] = useState('$') // '$' or '%'
 
   useEffect(() => {
     // Initial data load
@@ -83,14 +85,48 @@ const PerformanceChart = () => {
 
   return (
     <div className="chart-container">
-      <div className="chart-controls">
+      <div className="chart-header">
+        <h2 className="chart-title">TOTAL ACCOUNT VALUE</h2>
+        <div className="chart-controls-wrapper">
+          <div className="chart-controls">
+            <button
+              className={`control-btn ${timeRange === 'ALL' ? 'active' : ''}`}
+              onClick={() => setTimeRange('ALL')}
+            >
+              ALL
+            </button>
+            <button
+              className={`control-btn ${timeRange === '72H' ? 'active' : ''}`}
+              onClick={() => setTimeRange('72H')}
+            >
+              72H
+            </button>
+          </div>
+          <div className="chart-controls">
+            <button
+              className={`control-btn ${displayMode === '$' ? 'active' : ''}`}
+              onClick={() => setDisplayMode('$')}
+            >
+              $
+            </button>
+            <button
+              className={`control-btn ${displayMode === '%' ? 'active' : ''}`}
+              onClick={() => setDisplayMode('%')}
+            >
+              %
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="model-toggles">
         {Object.keys(modelColors).map(model => (
           <button
             key={model}
             className={`model-toggle ${selectedModels[model] ? 'active' : ''}`}
             style={{
-              borderColor: selectedModels[model] ? modelColors[model] : '#444',
-              color: selectedModels[model] ? modelColors[model] : '#888'
+              borderColor: selectedModels[model] ? modelColors[model] : '#333',
+              color: selectedModels[model] ? modelColors[model] : '#666'
             }}
             onClick={() => toggleModel(model)}
           >

@@ -3,6 +3,8 @@ import './App.css'
 import PerformanceChart from './components/PerformanceChart'
 import Leaderboard from './components/Leaderboard'
 import Header from './components/Header'
+import CryptoTicker from './components/CryptoTicker'
+import DataTabs from './components/DataTabs'
 
 function App() {
   const [isConnected, setIsConnected] = useState(false)
@@ -18,24 +20,27 @@ function App() {
   return (
     <div className="app">
       <Header />
-
-      <div className="status-bar">
-        <span className={`status ${isConnected ? 'connected' : 'connecting'}`}>
-          STATUS: {isConnected ? 'CONNECTED' : 'CONNECTING TO SERVER'}
-        </span>
-      </div>
+      <CryptoTicker />
 
       <div className="main-content">
-        <div className="chart-section">
-          <h2>AI Model Performance</h2>
+        <div className="primary-section">
+          <div className="status-bar">
+            <span className={`status ${isConnected ? 'connected' : 'connecting'}`}>
+              STATUS: {isConnected ? 'CONNECTED TO SERVER' : 'CONNECTING TO SERVER'}
+            </span>
+          </div>
+
           {isConnected ? (
-            <PerformanceChart />
+            <>
+              <PerformanceChart />
+              <DataTabs />
+            </>
           ) : (
             <div className="loading">Loading Chart Data...</div>
           )}
         </div>
 
-        <div className="leaderboard-section">
+        <div className="sidebar-section">
           <Leaderboard />
         </div>
       </div>

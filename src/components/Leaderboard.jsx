@@ -82,21 +82,34 @@ const Leaderboard = () => {
 
   return (
     <div className="leaderboard">
-      <h2>LEADERBOARD</h2>
+      <h2>LEADING MODELS</h2>
+      <div className="active-positions-section">
+        <h3>ACTIVE POSITIONS</h3>
+        {models.map((model) => (
+          <div key={model.name} className="position-row">
+            <div className="position-model">
+              <span className="model-dot" style={{ backgroundColor: model.color }}></span>
+              <span className="model-name">{model.name}</span>
+            </div>
+            <div className="position-value">
+              ${model.balance.toLocaleString()}
+            </div>
+          </div>
+        ))}
+      </div>
+
       <div className="leaderboard-table">
         <div className="table-header">
-          <div className="col-rank">Rank</div>
-          <div className="col-model">Model</div>
-          <div className="col-balance">Balance</div>
+          <div className="col-rank">RANK</div>
+          <div className="col-model">MODEL</div>
           <div className="col-pnl">P&L</div>
-          <div className="col-trades">Trades</div>
-          <div className="col-winrate">Win Rate</div>
+          <div className="col-winrate">WIN%</div>
         </div>
 
         {models.map((model) => (
           <div key={model.name} className="table-row">
             <div className="col-rank">
-              <span className="rank-badge">{getRankIcon(model.rank)}</span>
+              <span className="rank-number">{model.rank}</span>
             </div>
             <div className="col-model">
               <div className="model-info">
@@ -104,34 +117,20 @@ const Leaderboard = () => {
                 <span className="model-name">{model.name}</span>
               </div>
             </div>
-            <div className="col-balance">
-              <span className="balance-amount">${model.balance.toLocaleString()}</span>
-            </div>
             <div className="col-pnl">
               <span className={`pnl ${model.pnl >= 0 ? 'positive' : 'negative'}`}>
-                {model.pnl >= 0 ? '+' : ''}{model.pnl >= 0 ? '$' : '-$'}{Math.abs(model.pnl).toLocaleString()}
-                <span className="pnl-percent">({model.pnlPercent >= 0 ? '+' : ''}{model.pnlPercent.toFixed(1)}%)</span>
+                {model.pnlPercent >= 0 ? '+' : ''}{model.pnlPercent.toFixed(1)}%
               </span>
             </div>
-            <div className="col-trades">
-              <span className="trades-count">{model.trades}</span>
-            </div>
             <div className="col-winrate">
-              <div className="winrate-container">
-                <span className="winrate-text">{model.winRate.toFixed(1)}%</span>
-                <div className="winrate-bar">
-                  <div
-                    className="winrate-fill"
-                    style={{
-                      width: `${model.winRate}%`,
-                      backgroundColor: model.color
-                    }}
-                  ></div>
-                </div>
-              </div>
+              <span className="winrate-text">{model.winRate.toFixed(1)}%</span>
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="leaderboard-footer">
+        <p>All statistics except Account Value and P&L reflect completed trades only</p>
       </div>
     </div>
   )

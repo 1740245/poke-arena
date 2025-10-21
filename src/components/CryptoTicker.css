@@ -1,0 +1,56 @@
+.crypto-ticker {
+  background: #0a0a0a;
+  border-bottom: 1px solid #1a1a1a;
+  overflow: hidden;
+  height: 40px;
+}
+
+.ticker-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.ticker-content {
+  display: flex;
+  animation: scroll 30s linear infinite;
+  white-space: nowrap;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 2rem;
+  border-right: 1px solid #1a1a1a;
+  height: 40px;
+  line-height: 40px;
+}
+
+.ticker-symbol {
+  color: #888;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ticker-price {
+  color: #f5f5f5;
+  font-size: 0.8rem;
+  font-family: 'Courier New', monospace;
+  font-weight: 500;
+}
+
+.ticker-content:hover {
+  animation-play-state: paused;
+}
