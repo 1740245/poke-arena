@@ -1,0 +1,104 @@
+.price-ticker {
+  background: #f5f5f5;
+  border-bottom: 1px solid #ddd;
+  padding: 0.75rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  overflow-x: auto;
+}
+
+.ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.ticker-icon {
+  font-size: 0.9rem;
+}
+
+.ticker-symbol {
+  font-weight: 700;
+  color: #333;
+}
+
+.ticker-price {
+  color: #666;
+}
+
+.ticker-stats {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stat-label {
+  color: #888;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.stat-icon {
+  font-size: 0.9rem;
+}
+
+.stat-value {
+  color: #333;
+  font-weight: 600;
+}
+
+.stat-amount {
+  font-weight: 700;
+}
+
+.stat-amount.positive {
+  color: #10b981;
+}
+
+.stat-amount.negative {
+  color: #ef4444;
+}
+
+.stat-percent {
+  font-weight: 600;
+}
+
+.stat-percent.positive {
+  color: #10b981;
+}
+
+.stat-percent.negative {
+  color: #ef4444;
+}
+
+.stat-divider {
+  color: #ccc;
+}
+
+@media (max-width: 1200px) {
+  .price-ticker {
+    font-size: 0.75rem;
+    gap: 1rem;
+  }
+
+  .ticker-stats {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-end;
+  }
+
+  .stat-divider {
+    display: none;
+  }
+}
